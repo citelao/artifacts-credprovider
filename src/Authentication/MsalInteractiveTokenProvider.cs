@@ -25,6 +25,7 @@ public class MsalInteractiveTokenProvider : ITokenProvider
     public bool CanGetToken(TokenRequest tokenRequest)
     {
         // MSAL will use the system browser, this will work on all OS's
+        logger.LogWarning("HI BESTO {IsInteractive} {CanShowDialog}", tokenRequest.IsInteractive, tokenRequest.CanShowDialog);
         return tokenRequest.IsInteractive && tokenRequest.CanShowDialog;
     }
 
